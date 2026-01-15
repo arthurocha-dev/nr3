@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NR3 Gráfica | Impressão & Design Profissional</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root{
+  --azul:#007bff;
+  --rosa:#e053d9;
+  --verde:#25d366;
+  --escuro:#222;
+  --claro:#f4f6f8;
+  --branco:#fff;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Segoe UI, sans-serif;
+  background:var(--claro);
+  color:var(--escuro);
+}
+
+header{
+  position:fixed;
+  top:0;
+  width:100%;
+  background:#fff;
+  box-shadow:0 4px 10px rgba(0,0,0,.1);
+  z-index:1000;
+}
+
+nav{
+  max-width:1200px;
+  margin:auto;
+  padding:15px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+nav ul{
+  list-style:none;
+  display:flex;
+  gap:20px;
+}
+
+nav ul li a{
+  text-decoration:none;
+  font-weight:600;
+  color:var(--azul);
+}
+
+section{
+  max-width:1200px;
+  margin:auto;
+  padding:120px 20px 80px;
+}
+
+/* HERO */
+#hero{
+  background:linear-gradient(135deg,#007bff,#e053d9);
+  color:#fff;
+  text-align:center;
+  padding:220px 20px;
+  border-radius:16px;
+}
+
+#hero h1{font-size:3rem}
+#hero p{font-size:1.2rem;margin:20px 0}
+
+.btn{
+  display:inline-block;
+  padding:14px 28px;
+  background:var(--azul);
+  color:#fff;
+  text-decoration:none;
+  border-radius:10px;
+  font-weight:bold;
+  margin:10px;
+  transition:.3s;
+}
+
+.btn:hover{
+  background:#fff;
+  color:var(--azul);
+}
+
+/* SOBRE */
+#sobre{
+  background:#fff;
+  border-radius:16px;
+  display:flex;
+  gap:40px;
+  align-items:center;
+}
+
+#sobre img{
+  width:350px;
+  border-radius:12px;
+}
+
+/* SERVIÇOS */
+#servicos h2,
+#produtos h2,
+#orcamento h2,
+#contato h2{
+  text-align:center;
+  color:var(--azul);
+  margin-bottom:40px;
+}
+
+.servico-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+}
+
+.servico-item{
+  background:#fff;
+  padding:30px;
+  border-radius:12px;
+  text-align:center;
+}
+
+.servico-item i{
+  font-size:3rem;
+  color:var(--rosa);
+  margin-bottom:15px;
+}
+
+/* PRODUTOS */
+.produto-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:25px;
+}
+
+.produto-item{
+  background:#fff;
+  padding:20px;
+  border-radius:12px;
+  text-align:center;
+}
+
+.produto-item img{
+  width:100%;
+  border-radius:10px;
+}
+
+/* ORÇAMENTO */
+#orcamento{
+  background:#fff;
+  border-radius:16px;
+}
+
+.orcamento-form{
+  max-width:600px;
+  margin:auto;
+}
+
+.orcamento-form label{
+  font-weight:bold;
+}
+
+.orcamento-form select,
+.orcamento-form input{
+  width:100%;
+  padding:12px;
+  margin:10px 0 20px;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+
+.total{
+  font-size:1.6rem;
+  color:green;
+  text-align:center;
+  margin-bottom:20px;
+}
+
+/* CONTATO */
+#contato{
+  background:#fff;
+  border-radius:16px;
+}
+
+.contato-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+}
+
+iframe{
+  width:100%;
+  height:250px;
+  border-radius:12px;
+  border:none;
+}
+
+/* FOOTER */
+footer{
+  background:#111;
+  color:#fff;
+  text-align:center;
+  padding:40px 20px;
+}
+
+/* WHATSAPP */
+.whatsapp{
+  position:fixed;
+  bottom:25px;
+  right:25px;
+  background:var(--verde);
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:32px;
+  color:#fff;
+  text-decoration:none;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  #sobre{flex-direction:column;text-align:center}
+  .contato-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+  <strong>NR3 GRÁFICA</strong>
+  <ul>
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#produtos">Produtos</a></li>
+    <li><a href="#orcamento">Orçamento</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+</nav>
+</header>
+
+<section id="hero">
+  <h1>NR3 Gráfica</h1>
+  <p>Impressão, design e personalização profissional</p>
+  <a href="#orcamento" class="btn">Calcular Orçamento</a>
+  <a href="#contato" class="btn">Falar Conosco</a>
+</section>
+
+<section id="sobre">
+  <img src="https://via.placeholder.com/400x250">
+  <div>
+    <h2>Sobre a NR3</h2>
+    <p>Somos especialistas em impressão digital, comunicação visual e design gráfico, entregando qualidade e rapidez.</p>
+  </div>
+</section>
+
+<section id="servicos">
+<h2>Nossos Serviços</h2>
+<div class="servico-grid">
+  <div class="servico-item"><i class="fas fa-print"></i><h3>Impressão Digital</h3></div>
+  <div class="servico-item"><i class="fas fa-palette"></i><h3>Design Gráfico</h3></div>
+  <div class="servico-item"><i class="fas fa-building"></i><h3>Comunicação Visual</h3></div>
+  <div class="servico-item"><i class="fas fa-gift"></i><h3>Brindes Personalizados</h3></div>
+</div>
+</section>
+
+<section id="produtos">
+<h2>Produtos</h2>
+<div class="produto-grid">
+  <div class="produto-item"><img src="https://via.placeholder.com/300x180"><h4>Cartão de Visita</h4></div>
+  <div class="produto-item"><img src="https://via.placeholder.com/300x180"><h4>Banner</h4></div>
+  <div class="produto-item"><img src="https://via.placeholder.com/300x180"><h4>Flyer</h4></div>
+</div>
+</section>
+
+<section id="orcamento">
+<h2>Calcular Orçamento</h2>
+<div class="orcamento-form">
+<label>Produto</label>
+<select id="produto">
+  <option value="50">Cartão de Visita</option>
+  <option value="100">Banner</option>
+  <option value="30">Flyer</option>
+</select>
+
+<label>Quantidade</label>
+<input type="number" id="qtd" value="1" min="1">
+
+<div class="total" id="total">Total: R$ 0,00</div>
+
+<button class="btn" onclick="calcular()">Calcular</button>
+</div>
+</section>
+
+<section id="contato">
+<h2>Contato</h2>
+<div class="contato-grid">
+  <div>
+    <p><strong>📍 Maracanaú - CE</strong></p>
+    <p>📞 (85) 98765-4321</p>
+    <p>📧 contato@nr3grafica.com</p>
+  </div>
+  <iframe src="https://www.google.com/maps?q=Maracanaú&output=embed"></iframe>
+</div>
+</section>
+
+<footer>
+<p>© 2026 NR3 Gráfica - Todos os direitos reservados</p>
+</footer>
+
+<a href="https://wa.me/5585987654321" class="whatsapp" target="_blank">
+<i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+function calcular(){
+  const p = document.getElementById("produto").value;
+  const q = document.getElementById("qtd").value;
+  const t = p*q;
+  document.getElementById("total").innerText =
+  "Total: R$ " + t.toFixed(2).replace(".",",");
+}
+</script>
+
+</body>
+</html>

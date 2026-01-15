@@ -1,0 +1,439 @@
+<think>
+Primeiro, o usuário disse: "faça a pagina de orça,emto aqgora, separada de tudo" – isso parece ser um erro de digitação. Provavelmente quer dizer "faça a página de orçamento agora, separada de tudo", ou seja, criar uma página separada para o orçamento, não integrada no site principal.
+
+</think>```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NR3 Gráfica - Solicite seu Orçamento Online. Calcule o preço de impressão digital, design gráfico e personalização.">
+    <meta name="keywords" content="orçamento gráfica, impressão digital preço, design gráfico orçamento">
+    <title>NR3 Gráfica - Solicitar Orçamento</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #e053d9;
+            --accent-color: #28a745;
+            --dark-color: #333;
+            --light-color: #f8f9fa;
+            --white: #fff;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--dark-color);
+            line-height: 1.6;
+            background: linear-gradient(135deg, var(--light-color) 0%, #e9ecef 100%);
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            padding: 15px 0;
+            backdrop-filter: blur(10px);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            width: 150px;
+            height: auto;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav ul li {
+            margin: 0 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: bold;
+            transition: var(--transition);
+            padding: 10px 15px;
+            border-radius: 8px;
+        }
+
+        nav ul li a:hover {
+            color: var(--white);
+            background: var(--primary-color);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--primary-color);
+        }
+
+        section {
+            padding: 120px 20px 80px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        #orcamento {
+            background: var(--light-color);
+            padding: 80px 20px;
+            border-radius: 16px;
+            margin-bottom: 60px;
+        }
+
+        #orcamento h2 {
+            text-align: center;
+            margin-bottom: 60px;
+            color: var(--primary-color);
+        }
+
+        .orcamento-form {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 50px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .orcamento-form label {
+            display: block;
+            margin: 15px 0 8px;
+            font-weight: bold;
+            color: var(--dark-color);
+        }
+
+        .orcamento-form select,
+        .orcamento-form input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .orcamento-form select:focus,
+        .orcamento-form input:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        .orcamento-form .total {
+            font-size: 1.8em;
+            color: var(--accent-color);
+            text-align: center;
+            margin: 30px 0;
+            font-weight: bold;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 32px;
+            background: var(--primary-color);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 12px;
+            transition: var(--transition);
+            font-weight: bold;
+            margin: 10px;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--primary-color);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn:hover {
+            background: var(--white);
+            color: var(--primary-color);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        #contato {
+            background: var(--light-color);
+            padding: 80px 20px;
+            border-radius: 16px;
+            margin-bottom: 60px;
+        }
+
+        #contato h2 {
+            text-align: center;
+            margin-bottom: 60px;
+            color: var(--primary-color);
+        }
+
+        .contato-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        form input,
+        form textarea {
+            padding: 15px;
+            margin: 15px 0;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        form input:focus,
+        form textarea:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        .contato-info {
+            padding: 30px;
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .contato-info iframe {
+            width: 100%;
+            height: 250px;
+            border: none;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        footer {
+            background: var(--dark-color);
+            color: var(--white);
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25d366;
+            color: var(--white);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 28px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            z-index: 1000;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.15);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                flex-direction: column;
+                display: none;
+                box-shadow: var(--shadow);
+            }
+
+            nav ul.show {
+                display: flex;
+            }
+
+            nav ul li {
+                margin: 15px 0;
+                text-align: center;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .contato-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <img src="logo1_NR3.jpg" alt="Logo NR3 Gráfica" class="logo">
+            <ul id="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#sobre">Sobre</a></li>
+                <li><a href="index.html#servicos">Serviços</a></li>
+                <li><a href="index.html#produtos">Produtos</a></li>
+                <li><a href="orcamento.html">Orçamento</a></li>
+                <li><a href="index.html#contato">Contato</a></li>
+            </ul>
+            <div class="menu-toggle" id="menu-toggle"><i class="fas fa-bars"></i></div>
+        </nav>
+    </header>
+    <section id="orcamento">
+        <h2>Solicitar Orçamento</h2>
+        <div class="orcamento-form">
+            <label for="servico">Serviço:</label>
+            <select id="servico">
+                <option value="impressao">Impressão Digital preta e branca (R$ 1.00/un)</option>
+                <option value="design">Impressão Digital colorida (R$ 1.50/un)</option>
+                <option value="personalizacao">Emplastificação (R$ 2.50/un)</option>
+            </select>
+            <label for="quantidade">Quantidade:</label>
+            <input type="number" id="quantidade" min="1" value="1">
+            <label for="arte">Criar Arte? (Taxa R$ 10)</label>
+            <select id="arte">
+                <option value="nao">Não</option>
+                <option value="sim">Sim</option>
+            </select>
+            <div class="total" id="total">Total: R$ 0.00</div>
+            <button class="btn" id="enviarOrcamento">Enviar Orçamento via WhatsApp</button>
+        </div>
+    </section>
+    <section id="contato">
+        <h2>Contato e Localização</h2>
+        <div class="contato-grid">
+            <form id="contactForm">
+                <input type="text" name="nome" placeholder="Nome" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <textarea name="mensagem" placeholder="Mensagem" rows="5" required></textarea>
+                <button type="submit" class="btn">Enviar</button>
+            </form>
+            <div class="contato-info">
+                <h3>Informações</h3>
+                <p><i class="fas fa-phone"></i> (85) 99999-9999</p>
+                <p><i class="fas fa-envelope"></i> contato@nr3grafica.com</p>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.0!2d-46.6!3d-23.5!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjPCsDMwJzAwLjAiUyA0NsKwMzYnMDAuMCJX!5e0!3m2!1sen!2sbr!4v1234567890123" allowfullscreen></iframe>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <p>© 2025 NR3 Gráfica. Todos os direitos reservados.</p>
+        <p><a href="#">Política de Privacidade</a> | <a href="#">Termos</a></p>
+    </footer>
+    <a href="https://wa.me/5511999999999?text=Olá!" class="whatsapp-btn" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <script>
+        // Menu toggle para mobile
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            document.getElementById('nav-menu').classList.toggle('show');
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                    document.getElementById('nav-menu').classList.remove('show');
+                }
+            });
+        });
+
+        // Cálculo do orçamento
+        const servicoEl = document.getElementById('servico');
+        const quantidadeEl = document.getElementById('quantidade');
+        const arteEl = document.getElementById('arte');
+        const totalEl = document.getElementById('total');
+
+        function calcularTotal() {
+            const servico = servicoEl.value;
+            const quantidade = parseInt(quantidadeEl.value) || 0;
+            const arte = arteEl.value === 'sim' ? 10 : 0;
+
+            let precoPorUnidade = 0;
+            if (servico === 'impressao') precoPorUnidade = 1.0;
+            if (servico === 'design') precoPorUnidade = 1.5;
+            if (servico === 'personalizacao') precoPorUnidade = 2.5;
+
+            const total = (quantidade * precoPorUnidade) + arte;
+            totalEl.textContent = `Total: R$ ${total.toFixed(2)}`;
+            return total;
+        }
+
+        servicoEl.addEventListener('change', calcularTotal);
+        quantidadeEl.addEventListener('input', calcularTotal);
+        arteEl.addEventListener('change', calcularTotal);
+
+        calcularTotal();
+
+        // Enviar orçamento via WhatsApp
+        document.getElementById('enviarOrcamento').addEventListener('click', function() {
+            const total = calcularTotal();
+            const servicoTexto = servicoEl.options[servicoEl.selectedIndex].text;
+            const quantidade = quantidadeEl.value;
+            const arte = arteEl.value === 'sim' ? 'Sim' : 'Não';
+
+            const mensagem = `Olá! Gostaria de um orçamento:%0A
+Serviço: ${servicoTexto}%0A
+Quantidade: ${quantidade}%0A
+Criar Arte: ${arte}%0A
+Total: R$ ${total.toFixed(2)}`;
+
+            window.open(`https://wa.me/5511999999999?text=${mensagem}`, '_blank');
+        });
+
+        // Formulário de contato (simulação)
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Mensagem enviada com sucesso! Entraremos em contato em breve.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
+```
